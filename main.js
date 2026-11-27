@@ -171,8 +171,10 @@
     };
     abas.forEach((b) => b.addEventListener('click', () => {
       trocarGrupo(b.dataset.group);
+      // se já está dentro do cardápio, volta ao início da parte escolhida
       const primeira = secs.find((x) => x.dataset.group === grupo && !x.hidden);
-      if (primeira && scrollY > nav.offsetTop) irPara(primeira, false);
+      const dentro = conteudo.getBoundingClientRect().top < header.offsetHeight + nav.offsetHeight;
+      if (primeira && dentro) irPara(primeira);
     }));
     busca.addEventListener('input', aplicar);
     filtros.forEach((b) => b.addEventListener('click', () => {
