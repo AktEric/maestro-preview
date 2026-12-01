@@ -83,33 +83,17 @@
     });
   }
 
-  // Abertura do logo: o logo fica parado no centro enquanto retrato, nome, assinatura e bigode
-  // se animam; depois de uma pausa ele desliza até o lugar dele no hero e o resto aparece.
-  // Clique ou tecla pulam para o fim.
+  // Abertura do logo, no próprio lugar: retrato, nome, assinatura e bigode se animam e o resto
+  // do hero aparece em volta. A classe sai em ~4s; clique ou tecla pulam para o fim.
   const raiz = document.documentElement;
   if (raiz.classList.contains('intro')) {
-    const logo = document.querySelector('.logo-anim');
-    const timers = [];
     const encerrar = () => {
-      timers.forEach(clearTimeout);
-      logo.getAnimations().forEach((a) => a.cancel());
-      raiz.classList.remove('intro', 'intro-reveal');
-      try { sessionStorage.setItem('maestro-intro', '1'); } catch (e) { /* navegação privada */ }
+      clearTimeout(timer);
+      raiz.classList.remove('intro');
       removeEventListener('pointerdown', encerrar);
       removeEventListener('keydown', encerrar);
     };
-    const assentar = () => {
-      const de = logo.getBoundingClientRect();
-      raiz.classList.add('intro-reveal');
-      const para = logo.getBoundingClientRect();
-      const dx = de.left + de.width / 2 - (para.left + para.width / 2);
-      const dy = de.top + de.height / 2 - (para.top + para.height / 2);
-      logo.animate(
-        [{ transform: `translate(${dx}px, ${dy}px) scale(${de.width / para.width})` }, { transform: 'none' }],
-        { duration: 1000, easing: 'cubic-bezier(.65, 0, .25, 1)' },
-      );
-    };
-    timers.push(setTimeout(assentar, 3200), setTimeout(encerrar, 4900));
+    const timer = setTimeout(encerrar, 4000);
     addEventListener('pointerdown', encerrar);
     addEventListener('keydown', encerrar);
   }

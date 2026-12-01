@@ -155,8 +155,8 @@ ul, ol { padding: 0; list-style: none; }
   text-align: center;
   padding: calc(var(--header-h) + 40px) var(--gutter) 40px;
 }
-.hero-title { display: block; width: min(440px, 80vw); aspect-ratio: 537 / 223; line-height: 0; }
-.logo-anim { position: relative; display: block; width: min(440px, 80vw); aspect-ratio: 537 / 223; filter: drop-shadow(0 4px 30px rgba(0, 0, 0, .5)); }
+.hero-title { display: block; width: min(600px, 86vw); aspect-ratio: 537 / 223; line-height: 0; }
+.logo-anim { position: relative; display: block; width: 100%; aspect-ratio: 537 / 223; filter: drop-shadow(0 4px 30px rgba(0, 0, 0, .5)); }
 .logo-anim img { position: absolute; max-width: none; }
 .la-face { position: absolute; left: 0; top: 0; width: 35.754%; height: 100%; }
 .la-face img { inset: 0; width: 100%; height: 100%; }
@@ -780,26 +780,17 @@ ul, ol { padding: 0; list-style: none; }
 @keyframes la-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes la-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-.intro:not(.intro-reveal) .logo-anim {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 40;
-  transform: translate(-50%, -50%) scale(var(--la-s, 1.4));
-}
-.intro .la-face { animation: la-sweep 1.2s cubic-bezier(.45, 0, .2, 1) .15s both; }
-.intro .la-nome { animation: la-wipe .8s var(--ease) 1s both; }
-.intro .la-assinatura { animation: la-wipe 1.1s cubic-bezier(.4, 0, .6, 1) 1.45s both; }
-.intro .la-esq { animation: la-twirl-l 1.3s ease-in-out 1.6s both; }
-.intro .la-dir { animation: la-twirl-r 1.3s ease-in-out 1.6s both; }
-.intro .hero-media, .intro .hero::before, .intro .header,
-.intro .hero .ornament, .intro .hero-tagline, .intro .hero-actions, .intro .hero-info { opacity: 0; }
-.intro-reveal .hero-media, .intro-reveal .hero::before { animation: la-fade 1.2s ease .2s both; }
-.intro-reveal .header { animation: la-fade .8s ease .6s both; }
-.intro-reveal .hero .ornament { animation: la-rise .7s var(--ease) .55s both; }
-.intro-reveal .hero-tagline { animation: la-rise .7s var(--ease) .65s both; }
-.intro-reveal .hero-actions { animation: la-rise .7s var(--ease) .75s both; }
-.intro-reveal .hero-info { animation: la-rise .7s var(--ease) .85s both; }
+.intro .la-face { animation: la-sweep 1.2s cubic-bezier(.45, 0, .2, 1) .2s both; }
+.intro .la-nome { animation: la-wipe .8s var(--ease) 1.05s both; }
+.intro .la-assinatura { animation: la-wipe 1.1s cubic-bezier(.4, 0, .6, 1) 1.5s both; }
+.intro .la-esq { animation: la-twirl-l 1.3s ease-in-out 1.7s both; }
+.intro .la-dir { animation: la-twirl-r 1.3s ease-in-out 1.7s both; }
+.intro .hero-media, .intro .hero::before { animation: la-fade 1.4s ease 2.5s both; }
+.intro .header { animation: la-fade .8s ease 2.9s both; }
+.intro .hero .ornament { animation: la-rise .7s var(--ease) 2.7s both; }
+.intro .hero-tagline { animation: la-rise .7s var(--ease) 2.8s both; }
+.intro .hero-actions { animation: la-rise .7s var(--ease) 2.9s both; }
+.intro .hero-info { animation: la-rise .7s var(--ease) 3s both; }
 .intro .wa-float { visibility: hidden; }
 
 /* Passar o mouse sobre o logo mexe o bigode de novo */

@@ -14,19 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=49c96ec7">
+<link rel="stylesheet" href="styles.css?v=434e806b">
 <script>document.documentElement.classList.add('js')</script>
 <script>
-  // Abertura animada do logo: uma vez por sessão, só no topo da página e sem "reduzir movimento"
-  try {
-    if (!sessionStorage.getItem('maestro-intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const raiz = document.documentElement;
-      raiz.classList.add('intro');
-      // escala do logo no centro da tela: só depende da largura da janela, então sai certa no primeiro quadro
-      const largura = Math.min(440, innerWidth * 0.8);
-      raiz.style.setProperty('--la-s', Math.min(1.6, (innerWidth * 0.9) / largura).toFixed(3));
-    }
-  } catch (e) {}
+  // Abertura animada do logo: toda vez que a página inicial abre no topo, salvo "reduzir movimento"
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro');
+  }
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Maestro Steak House","servesCuisine":["Steakhouse","Churrasco"],"telephone":"+55 46 99110-5293","email":"maestropb.bet@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Av. Tupi, 1514 – Centro","addressLocality":"Pato Branco","addressRegion":"PR","postalCode":"85501-039","addressCountry":"BR"},"hasMenu":"#cardapio","acceptsReservations":true,"sameAs":["https://www.instagram.com/steakhousemaestro/","https://www.facebook.com/steakhousemaestro/"]}
@@ -262,6 +256,6 @@
   <button type="button" class="lightbox-close" aria-label="Fechar">×</button>
 </dialog>
 
-<script src="main.js?v=9a14905d" defer></script>
+<script src="main.js?v=1e476158" defer></script>
 </body>
 </html>
