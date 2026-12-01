@@ -83,6 +83,33 @@
     });
   }
 
+  // Abertura do logo: termina sozinha em ~4s; clique ou tecla pulam para o fim
+  const raiz = document.documentElement;
+  if (raiz.classList.contains('intro')) {
+    // posição inicial: logo ampliado no centro da tela; recalcula quando o layout e as fontes assentam
+    const centrar = () => {
+      if (!raiz.classList.contains('intro')) return;
+      const logo = document.querySelector('.logo-anim');
+      const anim = logo.getAnimations()[0];
+      if (anim) anim.cancel();
+      const r = logo.getBoundingClientRect();
+      raiz.style.setProperty('--la-dy', `${innerHeight / 2 - (r.top + r.height / 2)}px`);
+      raiz.style.setProperty('--la-s', Math.min(1.6, (innerWidth * 0.9) / r.width).toFixed(3));
+      if (anim) anim.play();
+    };
+    centrar();
+    if (document.fonts) document.fonts.ready.then(centrar);
+    const encerrar = () => {
+      raiz.classList.remove('intro');
+      try { sessionStorage.setItem('maestro-intro', '1'); } catch (e) { /* navegação privada */ }
+      removeEventListener('pointerdown', encerrar);
+      removeEventListener('keydown', encerrar);
+    };
+    setTimeout(encerrar, 4100);
+    addEventListener('pointerdown', encerrar, { once: true });
+    addEventListener('keydown', encerrar, { once: true });
+  }
+
   // Foto que viaja: a imagem do card "Massas e risotos" desce até o bloco de delivery
   // conforme a rolagem. Uma cópia fixa na tela vai da posição do card até a do delivery;
   // as duas imagens reais ficam escondidas enquanto a cópia está no caminho.
