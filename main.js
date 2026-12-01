@@ -83,19 +83,47 @@
     });
   }
 
-  // Abertura do logo, no próprio lugar: retrato, nome, assinatura e bigode se animam e o resto
-  // do hero aparece em volta. A classe sai em ~4s; clique ou tecla pulam para o fim.
+  // Abertura do logo: o retrato surge grande, encolhe e vai para a esquerda enquanto o nome entra
+  // pela direita; o bigode enrola; depois o conjunto encolhe até o lugar dele no hero e o fundo aparece.
+  // Clique ou tecla pulam para o fim.
   const raiz = document.documentElement;
   if (raiz.classList.contains('intro')) {
+    scrollTo(0, 0);
+    const logo = document.querySelector('.logo-anim');
+    const timers = [];
     const encerrar = () => {
-      clearTimeout(timer);
-      raiz.classList.remove('intro');
+      timers.forEach(clearTimeout);
+      logo.getAnimations().forEach((a) => a.cancel());
+      raiz.classList.remove('intro', 'intro-reveal');
       removeEventListener('pointerdown', encerrar);
       removeEventListener('keydown', encerrar);
     };
-    const timer = setTimeout(encerrar, 4000);
+    const assentar = () => {
+      const de = logo.getBoundingClientRect();
+      raiz.classList.add('intro-reveal');
+      const para = logo.getBoundingClientRect();
+      const dx = de.left + de.width / 2 - (para.left + para.width / 2);
+      const dy = de.top + de.height / 2 - (para.top + para.height / 2);
+      logo.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${de.width / para.width})` }, { transform: 'none' }],
+        { duration: 1000, easing: 'cubic-bezier(.65, 0, .25, 1)' },
+      );
+    };
+    timers.push(setTimeout(assentar, 3500), setTimeout(encerrar, 5300));
     addEventListener('pointerdown', encerrar);
     addEventListener('keydown', encerrar);
+  }
+
+  // Na página inicial, os links internos rolam sem deixar #seção na URL,
+  // assim recarregar a página volta ao topo com a abertura
+  if (!document.body.classList.contains('page-menu')) {
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const alvo = a.hash && document.querySelector(a.hash);
+      if (!alvo) return;
+      e.preventDefault();
+      alvo.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    }));
   }
 
   // Foto que viaja: a imagem do card "Massas e risotos" desce até o bloco de delivery

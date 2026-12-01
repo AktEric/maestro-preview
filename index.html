@@ -14,12 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=434e806b">
+<link rel="stylesheet" href="styles.css?v=498b77ab">
 <script>document.documentElement.classList.add('js')</script>
 <script>
-  // Abertura animada do logo: toda vez que a página inicial abre no topo, salvo "reduzir movimento"
-  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('intro');
+  // Abertura animada do logo: sempre que a página inicial abre (sem link para uma seção),
+  // salvo para quem pediu "reduzir movimento". A escala inicial só depende da largura da janela.
+  if ((!location.hash || location.hash === '#topo') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const raiz = document.documentElement;
+    raiz.classList.add('intro');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const largura = Math.min(600, innerWidth * 0.86);
+    raiz.style.setProperty('--la-s', Math.min(1.15, (innerWidth * 0.92) / largura).toFixed(3));
   }
 </script>
 <script type="application/ld+json">
@@ -256,6 +261,6 @@
   <button type="button" class="lightbox-close" aria-label="Fechar">×</button>
 </dialog>
 
-<script src="main.js?v=1e476158" defer></script>
+<script src="main.js?v=af77fa16" defer></script>
 </body>
 </html>
