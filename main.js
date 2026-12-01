@@ -152,7 +152,17 @@
       const inicio = a.top + scrollY + a.height / 2 - vh * 0.3;
       const fim = b.top + scrollY + b.height / 2 - vh * 0.65;
       const p = fim > inicio ? Math.min(1, Math.max(0, (scrollY - inicio) / (fim - inicio))) : Number(scrollY >= fim);
-      const noCaminho = p > 0 && p < 1;
+      if (p >= 1) {
+        // pousou no delivery: a viagem acontece uma vez só; o card recupera a foto (já fora da tela)
+        voo.remove();
+        origem.style.opacity = '';
+        destino.style.opacity = '';
+        card.classList.remove('is-empty');
+        removeEventListener('scroll', pedir);
+        removeEventListener('resize', pedir);
+        return;
+      }
+      const noCaminho = p > 0;
       voo.classList.toggle('is-on', noCaminho);
       origem.style.opacity = p > 0 ? '0' : '';
       destino.style.opacity = p < 1 ? '0' : '';
