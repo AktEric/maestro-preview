@@ -83,6 +83,60 @@
     });
   }
 
+  // Foto que viaja: a imagem do card "Massas e risotos" desce até o bloco de delivery
+  // conforme a rolagem. Uma cópia fixa na tela vai da posição do card até a do delivery;
+  // as duas imagens reais ficam escondidas enquanto a cópia está no caminho.
+  const origem = document.querySelector('[data-fly="origem"]');
+  const destino = document.querySelector('[data-fly="destino"]');
+  if (origem && destino && !reduce) {
+    const voo = document.createElement('img');
+    voo.className = 'fly';
+    voo.src = destino.getAttribute('src');
+    voo.alt = '';
+    voo.setAttribute('aria-hidden', 'true');
+    document.body.append(voo);
+    const card = origem.closest('.tile');
+    const suave = (p) => (p < 0.5 ? 4 * p * p * p : 1 - ((-2 * p + 2) ** 3) / 2);
+    const entre = (x, y, p) => x + (y - x) * p;
+    let pedido = false;
+
+    const voar = () => {
+      pedido = false;
+      const a = card.getBoundingClientRect();
+      const b = destino.getBoundingClientRect();
+      const vh = innerHeight;
+      // começa quando o card passa de 30% da tela; termina com o delivery a 65% da tela
+      const inicio = a.top + scrollY + a.height / 2 - vh * 0.3;
+      const fim = b.top + scrollY + b.height / 2 - vh * 0.65;
+      const p = fim > inicio ? Math.min(1, Math.max(0, (scrollY - inicio) / (fim - inicio))) : Number(scrollY >= fim);
+      const noCaminho = p > 0 && p < 1;
+      voo.classList.toggle('is-on', noCaminho);
+      origem.style.opacity = p > 0 ? '0' : '';
+      destino.style.opacity = p < 1 ? '0' : '';
+      card.classList.toggle('is-empty', p > 0);
+      if (!noCaminho) return;
+      const e = suave(p);
+      const arco = Math.sin(Math.PI * p);
+      // na vertical a cópia desce de 30% para 65% da tela enquanto a página rola por baixo;
+      // nas pontas ela coincide com o card e com o delivery, então a troca é invisível
+      const x = entre(a.left, b.left, e);
+      const y = entre(vh * 0.3 - a.height / 2, vh * 0.65 - b.height / 2, e);
+      voo.style.width = `${entre(a.width, b.width, e)}px`;
+      voo.style.height = `${entre(a.height, b.height, e)}px`;
+      voo.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${arco * -3}deg) scale(${1 + arco * 0.06})`;
+      voo.style.filter = `brightness(${entre(0.8, 1, e)})`;
+    };
+    const pedir = () => {
+      if (pedido) return;
+      pedido = true;
+      requestAnimationFrame(voar);
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    addEventListener('load', pedir);
+    voar();
+  }
+
   // Entradas escalonadas
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => {
@@ -170,11 +224,12 @@
       aplicar();
     };
     abas.forEach((b) => b.addEventListener('click', () => {
-      trocarGrupo(b.dataset.group);
-      // se já está dentro do cardápio, volta ao início da parte escolhida
-      const primeira = secs.find((x) => x.dataset.group === grupo && !x.hidden);
+      // decide antes da troca, enquanto a altura da página ainda é a da parte anterior:
+      // se a barra já está presa no topo, o visitante está dentro do cardápio
       const dentro = conteudo.getBoundingClientRect().top < header.offsetHeight + nav.offsetHeight;
-      if (primeira && dentro) irPara(primeira);
+      trocarGrupo(b.dataset.group);
+      const primeira = secs.find((x) => x.dataset.group === grupo && !x.hidden);
+      if (primeira && dentro) irPara(primeira, false);
     }));
     busca.addEventListener('input', aplicar);
     filtros.forEach((b) => b.addEventListener('click', () => {

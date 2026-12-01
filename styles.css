@@ -743,3 +743,20 @@ ul, ol { padding: 0; list-style: none; }
   .page-menu .wa-float { width: 46px; height: 46px; right: 14px; bottom: 14px; }
   .page-menu .wa-float svg { width: 22px; height: 22px; }
 }
+
+/* Foto que viaja do card "Massas e risotos" até o delivery */
+.fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  display: none;
+  object-fit: cover;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, width, height;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+.fly.is-on { display: block; }
+.tile.is-empty { background: var(--bg-2); }
+.tile.is-empty::after { border-color: var(--line); }
