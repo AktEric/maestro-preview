@@ -83,31 +83,35 @@
     });
   }
 
-  // Abertura do logo: termina sozinha em ~4s; clique ou tecla pulam para o fim
+  // Abertura do logo: o logo fica parado no centro enquanto retrato, nome, assinatura e bigode
+  // se animam; depois de uma pausa ele desliza até o lugar dele no hero e o resto aparece.
+  // Clique ou tecla pulam para o fim.
   const raiz = document.documentElement;
   if (raiz.classList.contains('intro')) {
-    // posição inicial: logo ampliado no centro da tela; recalcula quando o layout e as fontes assentam
-    const centrar = () => {
-      if (!raiz.classList.contains('intro')) return;
-      const logo = document.querySelector('.logo-anim');
-      const anim = logo.getAnimations()[0];
-      if (anim) anim.cancel();
-      const r = logo.getBoundingClientRect();
-      raiz.style.setProperty('--la-dy', `${innerHeight / 2 - (r.top + r.height / 2)}px`);
-      raiz.style.setProperty('--la-s', Math.min(1.6, (innerWidth * 0.9) / r.width).toFixed(3));
-      if (anim) anim.play();
-    };
-    centrar();
-    if (document.fonts) document.fonts.ready.then(centrar);
+    const logo = document.querySelector('.logo-anim');
+    const timers = [];
     const encerrar = () => {
-      raiz.classList.remove('intro');
+      timers.forEach(clearTimeout);
+      logo.getAnimations().forEach((a) => a.cancel());
+      raiz.classList.remove('intro', 'intro-reveal');
       try { sessionStorage.setItem('maestro-intro', '1'); } catch (e) { /* navegação privada */ }
       removeEventListener('pointerdown', encerrar);
       removeEventListener('keydown', encerrar);
     };
-    setTimeout(encerrar, 4100);
-    addEventListener('pointerdown', encerrar, { once: true });
-    addEventListener('keydown', encerrar, { once: true });
+    const assentar = () => {
+      const de = logo.getBoundingClientRect();
+      raiz.classList.add('intro-reveal');
+      const para = logo.getBoundingClientRect();
+      const dx = de.left + de.width / 2 - (para.left + para.width / 2);
+      const dy = de.top + de.height / 2 - (para.top + para.height / 2);
+      logo.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${de.width / para.width})` }, { transform: 'none' }],
+        { duration: 1000, easing: 'cubic-bezier(.65, 0, .25, 1)' },
+      );
+    };
+    timers.push(setTimeout(assentar, 3200), setTimeout(encerrar, 4900));
+    addEventListener('pointerdown', encerrar);
+    addEventListener('keydown', encerrar);
   }
 
   // Foto que viaja: a imagem do card "Massas e risotos" desce até o bloco de delivery

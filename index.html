@@ -14,13 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4e2c768">
+<link rel="stylesheet" href="styles.css?v=49c96ec7">
 <script>document.documentElement.classList.add('js')</script>
 <script>
   // Abertura animada do logo: uma vez por sessão, só no topo da página e sem "reduzir movimento"
   try {
     if (!sessionStorage.getItem('maestro-intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('intro');
+      const raiz = document.documentElement;
+      raiz.classList.add('intro');
+      // escala do logo no centro da tela: só depende da largura da janela, então sai certa no primeiro quadro
+      const largura = Math.min(440, innerWidth * 0.8);
+      raiz.style.setProperty('--la-s', Math.min(1.6, (innerWidth * 0.9) / largura).toFixed(3));
     }
   } catch (e) {}
 </script>
@@ -71,16 +75,6 @@
           <img class="la-assinatura" src="img/logo-anim/assinatura.png?v=e4b02225" width="1268" height="216" alt="">
         </span>
       </h1>
-      <script>
-        // Abertura: começa com o logo grande no centro da tela (calculado antes da primeira pintura)
-        (() => {
-          const raiz = document.documentElement;
-          if (!raiz.classList.contains('intro')) return;
-          const r = document.querySelector('.logo-anim').getBoundingClientRect();
-          raiz.style.setProperty('--la-dy', `${innerHeight / 2 - (r.top + r.height / 2)}px`);
-          raiz.style.setProperty('--la-s', Math.min(1.6, (innerWidth * 0.9) / r.width).toFixed(3));
-        })();
-      </script>
       <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
       <p class="hero-tagline">Cortes nobres na brasa, adega e boa música no coração de Pato Branco.</p>
       <div class="hero-actions">
@@ -268,6 +262,6 @@
   <button type="button" class="lightbox-close" aria-label="Fechar">×</button>
 </dialog>
 
-<script src="main.js?v=9192cac8" defer></script>
+<script src="main.js?v=9a14905d" defer></script>
 </body>
 </html>
